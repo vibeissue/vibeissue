@@ -1,6 +1,12 @@
 # Adopt into a project
 
-From the **vibeissue** folder (or after cloning this repo):
+After `pip install vibeissue`:
+
+```bash
+vibeissue-adopt --target ../my-repo --repo myorg/my-app
+```
+
+Or from a cloned repo folder:
 
 ```bash
 python scripts/adopt.py --target ../my-repo --repo myorg/my-app
@@ -8,11 +14,11 @@ python scripts/adopt.py --target ../my-repo --repo myorg/my-app
 
 Use `--force` to overwrite existing files. Works on **Windows, macOS, and Linux**.
 
-## What `adopt.py` copies
+## What it copies
 
 | Item | Purpose |
 |------|---------|
-| `scripts/github_issue.py` | CLI |
+| `scripts/github_issue.py` | CLI (also usable without PyPI) |
 | `tracker/*` | Labels, examples, slug file |
 | `.github/ISSUE_TEMPLATE/*` | Web forms |
 | `.github/copilot-instructions.md` | GitHub Copilot |
@@ -29,8 +35,8 @@ Use `--force` to overwrite existing files. Works on **Windows, macOS, and Linux*
 
 ```bash
 cd ../my-repo
-python scripts/github_issue.py labels --apply
-python scripts/github_issue.py list
+vibeissue labels --apply
+vibeissue list
 ```
 
 Open the folder in your **AI agent**:

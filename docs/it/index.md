@@ -11,7 +11,7 @@
 
 | Livello | Descrizione |
 |---------|-------------|
-| **CLI** | `scripts/github_issue.py` — crea, elenca, commenta, chiude, importa issue |
+| **CLI** | `vibeissue` (PyPI) — crea, elenca, commenta, chiude, importa issue |
 | **Regole agente** | `AGENTS.md`, regola Cursor, istruzioni Copilot, `CLAUDE.md`, … |
 | **GitHub** | Backlog ufficiale con label, template web, `Fixes #N` nelle PR |
 
@@ -24,10 +24,12 @@ Sviluppi con **vibe coding** (LLM, iterazione rapida) e perdi bug e task sepolti
 ## Avvio rapido
 
 ```bash
-python -c "from pathlib import Path; Path('tracker/github_repo').write_text('myorg/my-app\n')"
-python scripts/github_issue.py labels --apply
-python scripts/github_issue.py create "Test setup" --labels task
-python scripts/github_issue.py list
+pip install vibeissue
+vibeissue-adopt --target ../my-repo --repo myorg/my-app
+cd ../my-repo
+vibeissue labels --apply
+vibeissue create "Test setup" --labels task
+vibeissue list
 ```
 
 Dettagli: [Panoramica](getting-started/overview.md) · [Token](getting-started/token.md) · [Piattaforme](platforms/overview.md)
@@ -35,7 +37,7 @@ Dettagli: [Panoramica](getting-started/overview.md) · [Token](getting-started/t
 ## Adotta nel tuo repo
 
 ```bash
-python scripts/adopt.py --target ../my-repo --repo myorg/my-app
+vibeissue-adopt --target ../my-repo --repo myorg/my-app
 ```
 
 Copia CLI, label, template e file istruzioni per più piattaforme.

@@ -36,6 +36,16 @@ You ship with **vibe coding** (LLMs, fast iteration) and lose track of bugs and 
 
 ## Quick start
 
+### Install from PyPI (CLI)
+
+```bash
+pip install vibeissue
+vibeissue --help
+vibeissue-adopt --target ../my-repo --repo myorg/my-app
+```
+
+Run `vibeissue` from a project that already has the skeleton (`tracker/`, `AGENTS.md`, …), or adopt first.
+
 ### 1. GitHub token
 
 Create a Personal Access Token with **Issues: read & write** on your repo.

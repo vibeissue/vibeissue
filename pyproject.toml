@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibeissue"
+version = "0.1.0"
+description = "Wire AI coding agents to GitHub Issues — stdlib Python CLI for vibe coding"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Antonio Trento", email = "info@antoniotrento.net" }]
+keywords = [
+  "github",
+  "issues",
+  "ai-agents",
+  "cursor",
+  "claude",
+  "copilot",
+  "vibe-coding",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Bug Tracking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+ssl = ["truststore"]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://vibeissue.github.io"
+Documentation = "https://vibeissue.github.io/docs/"
+Repository = "https://github.com/vibeissue/vibeissue"
+Issues = "https://github.com/vibeissue/vibeissue/issues"
+
+[project.scripts]
+vibeissue = "vibeissue.github_issue:main"
+vibeissue-adopt = "vibeissue.adopt:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vibeissue = ["skeleton/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]

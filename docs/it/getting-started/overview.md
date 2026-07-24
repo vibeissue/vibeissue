@@ -13,29 +13,29 @@ Con LLM e iterazione rapida succede spesso:
 
 Vibeissue collega la **chat dell'agente AI** a **GitHub Issues** con:
 
-1. **`scripts/github_issue.py`** — CLI Python stdlib
+1. **`pip install vibeissue`** — CLI su [PyPI](https://pypi.org/project/vibeissue/) (`vibeissue`, `vibeissue-adopt`)
 2. **Istruzioni agente** — file letti dall'LLM (`AGENTS.md`, regola Cursor, Copilot, Claude, …)
 3. **Template GitHub** — form web per aprire issue dal browser
-4. **`adopt.py`** — copia lo skeleton in qualsiasi repo con un comando
+4. **Skeleton nel repo** — label, config tracker e regole via adopt
 
 GitHub Issues diventa la **fonte di verità**. I markdown locali restano per piani dettagliati e archivio — non per lo stato operativo.
 
 ## Architettura
 
 ```
-Tu in chat  →  Agente AI (legge AGENTS.md)  →  github_issue.py  →  GitHub Issues
+Tu in chat  →  Agente AI (legge AGENTS.md)  →  CLI vibeissue  →  GitHub Issues
 ```
 
 Requisiti per ogni piattaforma:
 
-- Python 3 (**Windows, macOS, Linux**)
+- Python 3 (**Windows, macOS, Linux**) + `pip install vibeissue`
 - `GITHUB_TOKEN` con Issues read/write
 - Slug in `tracker/github_repo` o `GITHUB_REPO`
-- Istruzioni agente: *esegui lo script, non delegare all'utente*
+- Istruzioni agente: *esegui la CLI, non delegare all'utente*
 
 ## Prossimi passi
 
 1. [Token GitHub](token.md)
 2. [Slug repository](repository.md)
-3. [Adotta in un progetto](adopt.md) (opzionale)
+3. [Adotta in un progetto](adopt.md)
 4. [Scegli la piattaforma](../platforms/overview.md)

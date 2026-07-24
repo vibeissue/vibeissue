@@ -33,9 +33,14 @@ Requirements for any platform:
 - Repo slug in `tracker/github_repo` or `GITHUB_REPO`
 - Agent instructions: *run the CLI, don't delegate to the user*
 
-## Next steps
+## Quick path (CLI only)
 
-1. [GitHub token](token.md)
-2. [Repository slug](repository.md)
-3. [Adopt into a project](adopt.md)
-4. [Choose your platform](../platforms/overview.md)
+1. `pip install vibeissue`
+2. [GitHub token](token.md) + [repo slug](repository.md) in `.env`
+3. `vibeissue list`
+
+## Optional — full path (AI agents)
+
+1. [Adopt into a project](adopt.md) (`vibeissue-adopt`)
+2. Open the agent and say *"Open an issue for…"*
+3. [Choose your platform](../platforms/overview.md)

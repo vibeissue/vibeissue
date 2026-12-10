@@ -43,6 +43,26 @@ python scripts/github_issue.py edit 42 --labels task,priority-low,area-docs
 python scripts/github_issue.py edit 42 --title "Retitled" --labels bug,priority-high
 ```
 
+## Show issue
+
+Title, state, labels, body and comments of one issue. Used by the `/next` guardrails command to read an issue without `gh`.
+
+```bash
+python scripts/github_issue.py show 42
+python scripts/github_issue.py show 42 --json
+```
+
+## Guardrails (Claude Code)
+
+```bash
+vibeissue guardrails init [--lang en|it] [--python CMD] [--force]
+vibeissue guardrails detect
+vibeissue guardrails check     # exit 1 if verification fails, usable as git pre-push hook
+vibeissue guardrails status
+```
+
+See [Guardrails](../agent/guardrails.md).
+
 ## Comment
 
 ```bash

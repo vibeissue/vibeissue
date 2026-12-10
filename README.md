@@ -107,6 +107,37 @@ Publish to [vibeissue.github.io/docs](https://vibeissue.github.io/docs/): `pytho
 
 ---
 
+## Guardrails for Claude Code (new in 0.2.0)
+
+**IT** — vibeissue porta il lavoro all'agente; i guardrail controllano *come* lo esegue. Con gli hook di Claude Code l'agente non può modificare codice senza un piano, toccare file fuori dallo scope dell'issue o dichiarare "fatto" con test rossi. I comandi di verifica (test, lint, build) vengono rilevati in automatico dal tipo di progetto.
+
+**EN** — vibeissue brings work to the agent; guardrails control *how* it's done. Using Claude Code hooks, the agent cannot edit code without a plan, touch files outside the issue's scope, or claim "done" with failing tests. Verification commands (test, lint, build) are detected automatically from your project type.
+
+```bash
+vibeissue guardrails init        # in your project root
+```
+
+Then in Claude Code:
+
+```
+/next 42
+```
+
+`issue → plan → scoped edits → automatic verification → lesson → PR "Closes #42"`
+
+| Blocked when | |
+|---|---|
+| Editing without `.claude/task/PLAN.md` | plan first |
+| Editing a file not listed in the plan | no scope creep |
+| Stopping with failing tests / unchecked criteria / huge diff | no fake "done" |
+| `push --force`, `reset --hard`, `rm -rf`, editing hooks or `.env` | no destructive moves |
+
+Other agents (Cursor, Copilot, …) get the same workflow as written rules in `AGENTS.md`; `vibeissue guardrails check` can enforce the final verification as a git pre-push hook.
+
+Docs: [Guardrails](https://vibeissue.github.io/docs/agent/guardrails/) · [Guardrail (IT)](https://vibeissue.github.io/docs/it/agent/guardrails/)
+
+---
+
 ## Structure
 
 | Path | Role |
@@ -121,6 +152,8 @@ Publish to [vibeissue.github.io/docs](https://vibeissue.github.io/docs/): `pytho
 | `.github/copilot-instructions.md` | GitHub Copilot workspace instructions |
 | `docs/en/`, `docs/it/` | MkDocs sources (published to vibeissue.github.io/docs/) |
 | `mkdocs.yml` | MkDocs + i18n config |
+| `src/vibeissue/guardrails.py` | `vibeissue guardrails init/detect/check/status` |
+| `src/vibeissue/skeleton/.claude/` | Guardrail hooks, config and agent templates (EN/IT) |
 
 ---
 

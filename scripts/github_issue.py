@@ -325,6 +325,61 @@ def cmd_edit(args: argparse.Namespace, token: str) -> None:
     print(f"  labels: {label_names}")
 
 
+def format_issue(issue: dict[str, Any], comments: list[dict[str, Any]]) -> str:
+    """Plain-text view of an issue and its comments (used by `show`)."""
+    labels = ", ".join(lb["name"] for lb in issue.get("labels", [])) or "-"
+    author = (issue.get("user") or {}).get("login", "?")
+    lines = [
+        f"#{issue['number']} [{issue['state']}] {issue['title']}",
+        f"labels: {labels}",
+        f"author: {author}",
+        f"url: {issue.get('html_url', '')}",
+        "",
+        (issue.get("body") or "").strip() or "(no body)",
+    ]
+    for c in comments:
+        who = (c.get("user") or {}).get("login", "?")
+        lines += ["", f"--- comment by {who} ({c.get('created_at', '')})", (c.get("body") or "").strip()]
+    return "\n".join(lines)
+
+
+def cmd_show(args: argparse.Namespace, token: str) -> None:
+    repo = require_repo()
+    owner, name = repo.split("/", 1)
+    issue = api_request("GET", f"/repos/{owner}/{name}/issues/{args.number}", token=token)
+    if not isinstance(issue, dict):
+        print(f"ERRORE: issue #{args.number} non trovata.", file=sys.stderr)
+        sys.exit(1)
+    if "pull_request" in issue:
+        print(f"ERRORE: #{args.number} e' una pull request, non un'issue.", file=sys.stderr)
+        sys.exit(1)
+    comments: list[dict[str, Any]] = []
+    if issue.get("comments"):
+        got = api_request(
+            "GET",
+            f"/repos/{owner}/{name}/issues/{args.number}/comments?per_page=100",
+            token=token,
+        )
+        comments = got if isinstance(got, list) else []
+    if args.json:
+        out = {
+            "number": issue["number"],
+            "title": issue["title"],
+            "state": issue["state"],
+            "labels": [lb["name"] for lb in issue.get("labels", [])],
+            "author": (issue.get("user") or {}).get("login"),
+            "url": issue.get("html_url"),
+            "body": issue.get("body") or "",
+            "comments": [
+                {"author": (c.get("user") or {}).get("login"), "created_at": c.get("created_at"), "body": c.get("body") or ""}
+                for c in comments
+            ],
+        }
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+    else:
+        print(format_issue(issue, comments))
+
+
 def cmd_comment(args: argparse.Namespace, token: str) -> None:
     repo = require_repo()
     owner, name = repo.split("/", 1)
@@ -485,6 +540,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_list.add_argument("--state", choices=["open", "closed", "all"], default="open")
     p_list.add_argument("--limit", type=int, default=30)
 
+    p_show = sub.add_parser("show", help="Mostra titolo, label, body e commenti di un'issue")
+    p_show.add_argument("number", type=int, help="Numero issue")
+    p_show.add_argument("--json", action="store_true", help="Output JSON")
+
     p_create = sub.add_parser("create", help="Crea una nuova issue")
     p_create.add_argument("title")
     p_create.add_argument("--body", default="")
@@ -568,6 +627,8 @@ def main() -> int:
 
     if args.command == "list":
         list_issues(token, state=args.state, limit=args.limit)
+    elif args.command == "show":
+        cmd_show(args, token)
     elif args.command == "create":
         cmd_create(args, token)
     elif args.command == "edit":

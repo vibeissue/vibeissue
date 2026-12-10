@@ -27,6 +27,16 @@ You can add a short note in Claude project settings:
 
 > For bugs and tasks, use `python scripts/github_issue.py` per AGENTS.md. GitHub Issues is the source of truth.
 
+## Guardrails (optional, recommended)
+
+Install enforced guardrails for Claude Code:
+
+```bash
+vibeissue guardrails init
+```
+
+This adds hooks under `.claude/` and the line `@.claude/GUARDRAILS.md` to this file. Then use `/next <issue>`: plan first, scoped edits, automatic verification, PR that closes the issue. Details: [Guardrails](https://vibeissue.github.io/docs/agent/guardrails/).
+
 ## Not Claude-specific
 
 The CLI, labels, templates, and token handling are **identical** across platforms. Only the instruction file name changes (Cursor uses `.cursor/rules/`, Copilot uses `.github/copilot-instructions.md`, etc.).

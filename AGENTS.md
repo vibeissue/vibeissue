@@ -29,6 +29,23 @@ Full guides: [vibeissue.github.io/docs](https://vibeissue.github.io/docs/) (EN) 
 3. **Do not** create scattered markdown files only to track open bugs — use GitHub Issues.
 4. Detailed plans in `docs/` stay as **specification**; operational status lives on GitHub.
 
+## Work loop (one issue at a time)
+
+When the user asks you to work on an issue (*«lavora sulla #12»*, *"fix #12"*):
+
+1. `vibeissue show N` (or `python scripts/github_issue.py show N`) — read body and comments.
+2. Read `LESSONS.md` if present.
+3. Write a short plan **before editing**: goal, files you will touch, acceptance criteria. If `.claude/task/PLAN.template.md` exists, use it as `.claude/task/PLAN.md`.
+4. Touch **only** the planned files. No refactors or renames outside the issue.
+5. Failing test first, then the smallest fix.
+6. Run the project's tests/lint/build before saying you're done. If `.claude/hooks/detect.py` exists, it prints the commands.
+7. If you fixed a mistake you could repeat, add one line to `LESSONS.md`.
+8. Commit with `Fixes #N`, then comment on the issue: what changed, how it was verified.
+
+If the issue is ambiguous, ask with `comment N` and stop: don't invent requirements.
+
+> **Claude Code:** if `.claude/GUARDRAILS.md` exists, these rules are **enforced by hooks** — blocked actions must not be worked around. Use `/next N`.
+
 ## Commits and PRs
 
 Reference the issue in commits that fix it:

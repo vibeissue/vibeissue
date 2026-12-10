@@ -65,7 +65,7 @@ def copy_file(src: Path, dst: Path, *, force: bool) -> None:
     print(f"  COPIATO: {dst}")
 
 
-def adopt(target: Path, repo: str, *, force: bool = False) -> None:
+def adopt(target: Path, repo: str, *, force: bool = False, guardrails: bool = False, lang: str = "en") -> None:
     target = target.resolve()
     if not target.is_dir():
         print(f"ERRORE: directory target non trovata: {target}", file=sys.stderr)
@@ -113,6 +113,15 @@ def adopt(target: Path, repo: str, *, force: bool = False) -> None:
     print("  3. Apri il progetto nel tuo agente AI (Cursor, Claude Code, Copilot, …)")
     print("     - Docs: https://vibeissue.github.io/docs/platforms/overview/")
 
+    if guardrails:
+        from vibeissue.guardrails import init as guardrails_init
+
+        print()
+        if guardrails_init(target, lang=lang) != 0:
+            sys.exit(1)
+        print("  Guardrail: Claude Code ora richiede un piano, resta nello scope e verifica prima di chiudere.")
+        print("     - Docs: https://vibeissue.github.io/docs/agent/guardrails/")
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -133,6 +142,17 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Sovrascrive file già presenti",
     )
+    parser.add_argument(
+        "--guardrails",
+        action="store_true",
+        help="Installa anche i guardrail per Claude Code (vibeissue guardrails init)",
+    )
+    parser.add_argument(
+        "--lang",
+        choices=["en", "it"],
+        default="en",
+        help="Lingua dei testi guardrail per l'agente (default: en)",
+    )
     return parser
 
 
@@ -140,7 +160,7 @@ def main() -> int:
     args = build_parser().parse_args()
     target = Path(args.target)
     repo = validate_repo_slug(args.repo)
-    adopt(target, repo, force=args.force)
+    adopt(target, repo, force=args.force, guardrails=args.guardrails, lang=args.lang)
     return 0
 
 

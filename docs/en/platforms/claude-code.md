@@ -13,6 +13,16 @@ Claude Code (VS Code extension, CLI, or desktop) reads **`CLAUDE.md`** and **`AG
 
 Ask: *"Create a GitHub issue titled [Bug] Test from Claude"* — Claude should execute the Python script.
 
+## Guardrails (recommended)
+
+Claude Code supports **hooks**, so vibeissue can *enforce* a disciplined workflow instead of only describing it:
+
+```bash
+vibeissue guardrails init
+```
+
+Then run `/next 42` in Claude Code. The agent must write a plan, may edit only the planned files, and cannot stop until tests, lint and build pass. See [Guardrails](../agent/guardrails.md).
+
 ## VS Code tips
 
 - Shell commands run from integrated terminal inherit user env vars after IDE restart.
@@ -31,3 +41,5 @@ Add to Claude project settings:
 | Wrong working directory | Open repo root where `scripts/` lives |
 | Agent doesn't run script | Ensure `AGENTS.md` is in context |
 | Token missing | Restart VS Code after env var change |
+| Every edit is blocked | Guardrails active and no plan yet: use `/next N` |
+| Hook error `python: not found` | `vibeissue guardrails init --python python3 --force` |

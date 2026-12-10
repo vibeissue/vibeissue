@@ -13,6 +13,16 @@ Claude Code (estensione VS Code, CLI o desktop) legge **`CLAUDE.md`** e **`AGENT
 
 Chiedi: *«Crea un'issue GitHub [Bug] Test da Claude»* — Claude deve eseguire lo script Python.
 
+## Guardrail (consigliati)
+
+Claude Code supporta gli **hook**, quindi vibeissue può *imporre* un flusso disciplinato invece di limitarsi a descriverlo:
+
+```bash
+vibeissue guardrails init
+```
+
+Poi in Claude Code scrivi `/next 42`. L'agente deve scrivere un piano, può modificare solo i file previsti e non può fermarsi finché test, lint e build non passano. Vedi [Guardrail](../agent/guardrails.md).
+
 ## Suggerimenti VS Code
 
 - I comandi shell nel terminale integrato ereditano le variabili utente dopo il riavvio dell'IDE.
@@ -31,3 +41,5 @@ Aggiungi nelle impostazioni progetto Claude:
 | Directory sbagliata | Apri la root dove c'è `scripts/` |
 | L'agente non esegue lo script | Verifica che `AGENTS.md` sia nel contesto |
 | Token mancante | Riavvia VS Code dopo la variabile d'ambiente |
+| Ogni modifica viene bloccata | Guardrail attivi e nessun piano: usa `/next N` |
+| Errore hook `python: not found` | `vibeissue guardrails init --python python3 --force` |

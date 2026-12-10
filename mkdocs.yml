@@ -75,6 +75,7 @@ plugins:
             Labels: Label
             Natural language: Linguaggio naturale
             Commits and PRs: Commit e PR
+            Guardrails: Guardrail
             Security: Sicurezza
             Troubleshooting: Risoluzione problemi
             FAQ: FAQ
@@ -113,6 +114,7 @@ nav:
   - Agent workflow:
       - agent/natural-language.md
       - agent/commits.md
+      - agent/guardrails.md
   - Reference:
       - reference/security.md
       - reference/troubleshooting.md

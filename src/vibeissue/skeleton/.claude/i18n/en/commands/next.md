@@ -8,7 +8,7 @@ Work on GitHub issue #$ARGUMENTS following **exactly** these steps. Do not skip 
 
 1. **Read the issue**: `vibeissue show $ARGUMENTS` (if unavailable: `python scripts/github_issue.py show $ARGUMENTS`). Then read `.claude/GUARDRAILS.md` and `LESSONS.md`.
 2. **Explore** only the code needed to understand the issue. Do not edit anything yet.
-3. **Plan**: copy `.claude/task/PLAN.template.md` to `.claude/task/PLAN.md` and fill it in.
+3. **Plan**: copy `.claude/task/PLAN.template.md` to `.vibeissue/PLAN.md` and fill it in.
    - `## Files`: ONLY the files you will touch.
    - If the issue is ambiguous, write your questions under `## Notes`, post them on the issue (`vibeissue comment $ARGUMENTS --body "..."`) and **stop**.
    - If it needs more than ~10 files, propose splitting the issue and stop.
@@ -23,4 +23,4 @@ Work on GitHub issue #$ARGUMENTS following **exactly** these steps. Do not skip 
     - otherwise `gh pr create --fill --body "Closes #$ARGUMENTS"`;
     - otherwise give the user `https://github.com/<owner>/<repo>/compare/issue-$ARGUMENTS`.
 11. **Comment on the issue** with a 3-line summary: what changed, how it was verified, PR link.
-12. Delete `.claude/task/PLAN.md` only after the PR is open.
+12. Delete `.vibeissue/PLAN.md` only after the PR is open.

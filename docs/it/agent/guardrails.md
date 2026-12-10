@@ -27,7 +27,7 @@ Fai il commit dei file generati, apri il progetto in Claude Code e scrivi:
 
 | Quando | Bloccato se |
 |---|---|
-| Ogni modifica a un file | manca `.claude/task/PLAN.md` · obiettivo vuoto · file non elencato nel piano · file protetto (hook, config, `.env`) |
+| Ogni modifica a un file | manca `.vibeissue/PLAN.md` · obiettivo vuoto · file non elencato nel piano · file protetto (hook, config, `.env`) |
 | Ogni comando shell | `push --force`, `reset --hard`, `rm -rf`, `--no-verify`, installazione di dipendenze, scrittura di file via shell, … |
 | L'agente dice di aver finito | verifica fallita · criteri di accettazione non spuntati · file cambiati fuori piano · diff troppo grande |
 
@@ -60,7 +60,7 @@ Per forzare i tuoi comandi, modifica `.claude/guardrails.json`:
 
 ## Il piano
 
-Ogni task parte da `.claude/task/PLAN.md`:
+Ogni task parte da `.vibeissue/PLAN.md`:
 
 ```markdown
 ## Obiettivo
@@ -121,7 +121,7 @@ vibeissue show N
 
 | Problema | Soluzione |
 |---|---|
-| Ogni modifica viene bloccata | L'agente ha saltato il piano: chiedigli `/next N` o di scrivere prima `.claude/task/PLAN.md` |
+| Ogni modifica viene bloccata | L'agente ha saltato il piano: chiedigli `/next N` o di scrivere prima `.vibeissue/PLAN.md` |
 | `python: command not found` negli hook | `vibeissue guardrails init --python python3 --force` (oppure `py -3` su Windows) |
 | La verifica fallisce su qualcosa di non correlato | Sistemalo prima su `main`, oppure imposta `verify_commands` a mano |
 | Limiti troppo stretti | Alzali in `.claude/guardrails.json`, oppure dividi l'issue |

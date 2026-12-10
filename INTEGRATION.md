@@ -17,7 +17,6 @@ Questo pacchetto contiene tutto il necessario per portare i guardrail in **vibei
 | `src/vibeissue/skeleton/.claude/hooks/*.py` | Hook **già testati**: `common`, `guard_edit`, `guard_bash`, `verify_gate`, `detect`, `pysyntax` |
 | `src/vibeissue/skeleton/.claude/guardrails.json` | Config di default |
 | `src/vibeissue/skeleton/.claude/settings.json` | Registrazione hook con placeholder `{{PYTHON}}` |
-| `src/vibeissue/skeleton/.claude/task/.gitignore` | Esclude piano e contatore tentativi |
 | `src/vibeissue/skeleton/.claude/i18n/{en,it}/…` | `GUARDRAILS.md`, `LESSONS.md`, `commands/next.md`, `task/PLAN.template.md` |
 
 ### Modificati (sezioni aggiunte, nulla rimosso)

@@ -5,7 +5,7 @@ Questo progetto ha guardrail **attivi** (hook in `.claude/hooks/`). Se un'azione
 
 ## Il ciclo
 1. Un'issue alla volta: `/next <numero>`.
-2. **Prima il piano** in `.claude/task/PLAN.md` (da `PLAN.template.md`), poi il codice. Senza piano le modifiche vengono rifiutate.
+2. **Prima il piano** in `.vibeissue/PLAN.md` (da `PLAN.template.md`), poi il codice. Senza piano le modifiche vengono rifiutate.
 3. Tocca **solo** i file elencati in `## File`. Se te ne serve un altro, aggiungilo al piano e spiega perché in `## Note`.
 4. **Prima il test che fallisce**, poi la correzione minima.
 5. Hai finito solo quando la verifica passa e tutti i criteri sono spuntati `[x]`. Il gate allo stop lo controlla.

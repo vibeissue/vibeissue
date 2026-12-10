@@ -38,7 +38,6 @@ NEUTRAL_FILES = [
     "hooks/guard_edit.py",
     "hooks/guard_bash.py",
     "hooks/verify_gate.py",
-    "task/.gitignore",
 ]
 # Language-specific source (under i18n/<lang>/) → destination under .claude/; refreshed with --force.
 I18N_FILES = {
@@ -47,7 +46,10 @@ I18N_FILES = {
     "task/PLAN.template.md": "task/PLAN.template.md",
 }
 # Files that carry a version header and are compared by `status`.
-VERSIONED = NEUTRAL_FILES[:-1] + list(I18N_FILES.values())
+VERSIONED = NEUTRAL_FILES + list(I18N_FILES.values())
+# Working dir for the active plan and attempt counter (outside .claude/, which Claude Code
+# treats as sensitive and would prompt for on every write).
+WORK_DIR = ".vibeissue"
 HOOK_SCRIPTS = ("guard_edit.py", "guard_bash.py", "verify_gate.py", "detect.py")
 
 
@@ -108,6 +110,8 @@ def merge_settings(existing: dict[str, Any], ours: dict[str, Any]) -> dict[str, 
                     c = h.get("command", "").replace("\\", "/")
                     if _is_ours(c) and c.split(".claude/hooks/")[-1].split('"')[0] == script:
                         h.update(group["hooks"][0])
+                        if "matcher" in group:
+                            cur["matcher"] = group["matcher"]
                         replaced = True
             if not replaced:
                 current.append(json.loads(json.dumps(group)))
@@ -154,6 +158,15 @@ def init(target: Path, *, python: str | None = None, lang: str = "en", force: bo
     _copy(SKELETON / "guardrails.json", dot / "guardrails.json", target, force=False)
     _copy(SKELETON / "i18n" / lang / "LESSONS.md", target / "LESSONS.md", target, force=False)
 
+    work = target / WORK_DIR
+    work.mkdir(exist_ok=True)
+    gi = work / ".gitignore"
+    if gi.is_file():
+        _say("SALTATO (esiste)", gi, target)
+    else:
+        gi.write_text("# vibeissue guardrails: piano attivo e contatore tentativi, mai committati\n*\n", encoding="utf-8")
+        _say("CREATO", gi, target)
+
     claude_md = target / "CLAUDE.md"
     text = claude_md.read_text(encoding="utf-8") if claude_md.is_file() else ""
     if CLAUDE_IMPORT in text:
@@ -182,7 +195,7 @@ def init(target: Path, *, python: str | None = None, lang: str = "en", force: bo
 
     print()
     print("Fatto. Prossimi passi:")
-    print("  1. Committa .claude/ (tranne .claude/task/PLAN.md, gia' in .gitignore), LESSONS.md e CLAUDE.md")
+    print("  1. Committa .claude/, LESSONS.md e CLAUDE.md (.vibeissue/ resta fuori da git)")
     print("  2. Controlla i comandi di verifica: vibeissue guardrails detect")
     print("  3. Riavvia Claude Code nel progetto e lancia: /next <numero issue>")
     return 0
@@ -275,13 +288,13 @@ def status(target: Path) -> int:
     else:
         print("File aggiornati alla versione del pacchetto.")
 
-    plan = dot / "task" / "PLAN.md"
+    plan = target / WORK_DIR / "PLAN.md"
     if plan.is_file():
         issue = re.search(r"^##\s+Issue\s*\n+(.+)$", plan.read_text(encoding="utf-8"), re.M)
-        print("Piano attivo: .claude/task/PLAN.md" + (f" — {issue.group(1).strip()}" if issue else ""))
+        print("Piano attivo: .vibeissue/PLAN.md" + (f" — {issue.group(1).strip()}" if issue else ""))
     else:
         print("Piano attivo: nessuno")
-    attempts = dot / "task" / ".attempts"
+    attempts = target / WORK_DIR / ".attempts"
     n = attempts.read_text(encoding="utf-8").strip() if attempts.is_file() else "0"
     print(f"Tentativi di verifica falliti: {n or '0'}")
     return 0

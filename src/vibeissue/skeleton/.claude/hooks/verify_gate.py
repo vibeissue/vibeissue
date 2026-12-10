@@ -30,7 +30,7 @@ text = plan_text() or ""
 if not files:
     pass
 elif not text:
-    problems.append("Ci sono modifiche ma manca .claude/task/PLAN.md.")
+    problems.append("Ci sono modifiche ma manca .vibeissue/PLAN.md.")
 else:
     allowed = plan_files(text) + conf.get("always_allowed", [])
     extra = [f for f in files if not match_any(f, allowed)]

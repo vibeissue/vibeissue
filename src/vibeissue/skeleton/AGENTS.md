@@ -35,7 +35,7 @@ When the user asks you to work on an issue (*«lavora sulla #12»*, *"fix #12"*)
 
 1. `vibeissue show N` (or `python scripts/github_issue.py show N`) — read body and comments.
 2. Read `LESSONS.md` if present.
-3. Write a short plan **before editing**: goal, files you will touch, acceptance criteria. If `.claude/task/PLAN.template.md` exists, use it as `.claude/task/PLAN.md`.
+3. Write a short plan **before editing**: goal, files you will touch, acceptance criteria. If `.claude/task/PLAN.template.md` exists, use it as `.vibeissue/PLAN.md`.
 4. Touch **only** the planned files. No refactors or renames outside the issue.
 5. Failing test first, then the smallest fix.
 6. Run the project's tests/lint/build before saying you're done. If `.claude/hooks/detect.py` exists, it prints the commands.

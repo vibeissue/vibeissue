@@ -27,7 +27,7 @@ Commit the generated files, then open the project in Claude Code and run:
 
 | When | Blocked if |
 |---|---|
-| Any file edit | no `.claude/task/PLAN.md` · empty goal · file not listed in the plan · protected file (hooks, config, `.env`) |
+| Any file edit | no `.vibeissue/PLAN.md` · empty goal · file not listed in the plan · protected file (hooks, config, `.env`) |
 | Any shell command | `push --force`, `reset --hard`, `rm -rf`, `--no-verify`, installing dependencies, writing files through the shell, … |
 | Agent says it's done | verification fails · acceptance criteria not checked · files changed outside the plan · diff too large |
 
@@ -60,7 +60,7 @@ To force your own commands, edit `.claude/guardrails.json`:
 
 ## The plan
 
-Every task starts from `.claude/task/PLAN.md`:
+Every task starts from `.vibeissue/PLAN.md`:
 
 ```markdown
 ## Goal
@@ -123,7 +123,7 @@ vibeissue show N
 
 | Problem | Fix |
 |---|---|
-| Every edit is blocked | The agent skipped the plan: ask it to run `/next N` or to write `.claude/task/PLAN.md` first |
+| Every edit is blocked | The agent skipped the plan: ask it to run `/next N` or to write `.vibeissue/PLAN.md` first |
 | `python: command not found` in hooks | Re-run `vibeissue guardrails init --python python3 --force` (or `py -3` on Windows) |
 | Verification fails on something unrelated | Fix it on `main` first, or set `verify_commands` explicitly |
 | Limits too strict | Raise them in `.claude/guardrails.json` — or split the issue |

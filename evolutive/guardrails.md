@@ -25,7 +25,7 @@ I guardrail sono **imposti da hook**, non chiesti con istruzioni testuali: se l'
 
 | Problema | Guardrail |
 |---|---|
-| L'agente inizia a scrivere codice senza aver capito l'issue | Nessuna modifica senza `.claude/task/PLAN.md` compilato |
+| L'agente inizia a scrivere codice senza aver capito l'issue | Nessuna modifica senza `.vibeissue/PLAN.md` compilato |
 | Refactoring e "pulizie" non richieste | Modifiche consentite solo ai file dichiarati nel piano |
 | "Fatto!" con test rossi o build rotta | Stop bloccato finché la verifica non passa |
 | Diff enormi impossibili da rivedere | Limite configurabile di righe e file cambiati |
@@ -56,7 +56,6 @@ I guardrail sono **imposti da hook**, non chiesti con istruzioni testuali: se l'
     │   ├── guard_bash.py          # PreToolUse: Bash
     │   └── verify_gate.py         # Stop
     └── task/
-        ├── .gitignore             # PLAN.md, .attempts
         └── PLAN.template.md
 ```
 
@@ -66,7 +65,7 @@ Tutti i file sopra vivono in `src/vibeissue/skeleton/.claude/` (già incluso com
 
 ```
 skeleton/.claude/
-├── guardrails.json · settings.json · hooks/* · task/.gitignore   # neutri, copiati così come sono
+├── guardrails.json · settings.json · hooks/*   # neutri, copiati così come sono
 └── i18n/{en,it}/
     ├── GUARDRAILS.md          → .claude/GUARDRAILS.md
     ├── LESSONS.md             → LESSONS.md (solo se non esiste)
@@ -84,7 +83,7 @@ Nuovo modulo: `src/vibeissue/guardrails.py`, che gestisce install, check, detect
 |---|---|---|
 | `SessionStart` | `detect.py` | Non blocca: stampa i comandi di verifica rilevati nel contesto dell'agente |
 | `PreToolUse` `Edit\|Write\|MultiEdit\|NotebookEdit` | `guard_edit.py` | file protetto · piano assente · `## Obiettivo` vuoto · `## File` vuoto · file non elencato nel piano |
-| `PreToolUse` `Bash` | `guard_bash.py` | comando contiene un pattern di `blocked_bash` |
+| `PreToolUse` `Bash\|PowerShell` | `guard_bash.py` | comando contiene un pattern di `blocked_bash` |
 | `Stop` | `verify_gate.py` | verifica fallita · criteri di accettazione non spuntati · file fuori piano · diff oltre i limiti |
 
 Contratto Claude Code: l'hook legge JSON da stdin; **exit 2** blocca l'azione e il testo su stderr viene mostrato all'agente; exit 0 lascia passare.

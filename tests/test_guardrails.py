@@ -61,7 +61,7 @@ def hook(root: Path, name: str, payload: dict | None = None) -> subprocess.Compl
 
 
 def write_plan(root: Path, text: str) -> None:
-    (root / ".claude" / "task" / "PLAN.md").write_text(text, encoding="utf-8")
+    (root / ".vibeissue" / "PLAN.md").write_text(text, encoding="utf-8")
 
 
 def edit(root: Path, path: str) -> subprocess.CompletedProcess:
@@ -78,7 +78,22 @@ def test_init_installs_files_and_settings(project: Path) -> None:
     assert guardrails.CLAUDE_IMPORT in (project / "CLAUDE.md").read_text(encoding="utf-8")
     settings = (dot / "settings.json").read_text(encoding="utf-8")
     assert "{{PYTHON}}" not in settings
-    assert len(json.loads(settings)["hooks"]["PreToolUse"]) == 2
+    pre = json.loads(settings)["hooks"]["PreToolUse"]
+    assert len(pre) == 2
+    assert any(g["matcher"] == "Bash|PowerShell" for g in pre)  # Windows agents use the PowerShell tool
+    assert (project / ".vibeissue" / ".gitignore").read_text(encoding="utf-8").strip().endswith("*")
+    assert not list((project / ".claude").rglob("PLAN.md"))  # plan lives outside .claude/ (sensitive dir)
+
+
+def test_init_updates_old_bash_matcher(tmp_path: Path) -> None:
+    dot = tmp_path / ".claude"
+    dot.mkdir()
+    old = {"matcher": "Bash", "hooks": [{"type": "command", "command": 'python -B "$CLAUDE_PROJECT_DIR/.claude/hooks/guard_bash.py"'}]}
+    (dot / "settings.json").write_text(json.dumps({"hooks": {"PreToolUse": [old]}}))
+    assert guardrails.init(tmp_path) == 0
+    pre = json.loads((dot / "settings.json").read_text())["hooks"]["PreToolUse"]
+    bash = [g for g in pre if any("guard_bash" in h["command"] for h in g["hooks"])]
+    assert len(bash) == 1 and bash[0]["matcher"] == "Bash|PowerShell"
 
 
 def test_init_is_idempotent(project: Path) -> None:
@@ -159,8 +174,8 @@ def test_edit_protected_and_always_allowed(project: Path) -> None:
     assert edit(project, ".claude/hooks/common.py").returncode == 2
     assert edit(project, ".env").returncode == 2
     assert edit(project, "LESSONS.md").returncode == 0
-    (project / ".claude" / "task" / "PLAN.md").unlink()
-    assert edit(project, ".claude/task/PLAN.md").returncode == 0
+    (project / ".vibeissue" / "PLAN.md").unlink()
+    assert edit(project, ".vibeissue/PLAN.md").returncode == 0
 
 
 # --- guard_bash ---------------------------------------------------------------
@@ -223,7 +238,7 @@ def test_gate_attempts_then_release(project: Path) -> None:
     (project / "app.py").write_text("broken(\n", encoding="utf-8")
     codes = [hook(project, "verify_gate.py").returncode for _ in range(5)]
     assert codes == [2, 2, 2, 2, 0]
-    assert not (project / ".claude" / "task" / ".attempts").exists()
+    assert not (project / ".vibeissue" / ".attempts").exists()
 
 
 # --- detect / check / status ---------------------------------------------------
@@ -251,7 +266,7 @@ def test_check_ok_and_failure(project: Path) -> None:
     (project / "app.py").write_text("broken(\n", encoding="utf-8")
     git(project, "commit", "-qam", "broken")  # committed: still caught by check mode
     assert guardrails.check(project) == 1
-    assert not (project / ".claude" / "task" / ".attempts").exists()
+    assert not (project / ".vibeissue" / ".attempts").exists()
 
 
 def test_check_requires_init(tmp_path: Path) -> None:

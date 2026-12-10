@@ -8,9 +8,12 @@ import subprocess
 import sys
 
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
-PLAN = os.path.join(ROOT, ".claude", "task", "PLAN.md")
+# Piano e contatore stanno fuori da .claude/: Claude Code tratta .claude/ come
+# zona sensibile e chiederebbe un permesso a ogni scrittura del piano.
+WORK = os.path.join(ROOT, ".vibeissue")
+PLAN = os.path.join(WORK, "PLAN.md")
 CONF = os.path.join(ROOT, ".claude", "guardrails.json")
-ATTEMPTS = os.path.join(ROOT, ".claude", "task", ".attempts")
+ATTEMPTS = os.path.join(WORK, ".attempts")
 
 
 def load_conf():
@@ -113,7 +116,7 @@ def changes():
                 lines += sum(1 for _ in fh)
         except OSError:
             pass
-    ignore = [".claude/task/**", "**/__pycache__/**", "__pycache__/**", "*.pyc"]
+    ignore = [".vibeissue/**", "**/__pycache__/**", "__pycache__/**", "*.pyc"]
     ignore += load_conf().get("ignore_changes", [])
     files = {f for f in files if not match_any(f, ignore)}
     return sorted(files), lines

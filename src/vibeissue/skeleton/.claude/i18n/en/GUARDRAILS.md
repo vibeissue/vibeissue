@@ -5,7 +5,7 @@ This project has **active** guardrails (hooks in `.claude/hooks/`). If an action
 
 ## The loop
 1. One issue at a time: `/next <number>`.
-2. **Plan first** in `.claude/task/PLAN.md` (from `PLAN.template.md`), then code. Edits are rejected without a plan.
+2. **Plan first** in `.vibeissue/PLAN.md` (from `PLAN.template.md`), then code. Edits are rejected without a plan.
 3. Touch **only** the files listed under `## Files`. If you need another one, add it to the plan and explain why under `## Notes`.
 4. **Failing test first**, then the smallest fix.
 5. You are done only when verification passes and every acceptance criterion is checked `[x]`. The stop gate enforces this.

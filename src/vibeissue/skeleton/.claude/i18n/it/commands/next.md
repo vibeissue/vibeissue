@@ -8,7 +8,7 @@ Lavora sull'issue GitHub #$ARGUMENTS seguendo **esattamente** questi passi. Non 
 
 1. **Leggi l'issue**: `vibeissue show $ARGUMENTS` (se il comando non esiste: `python scripts/github_issue.py show $ARGUMENTS`). Poi leggi `.claude/GUARDRAILS.md` e `LESSONS.md`.
 2. **Esplora** solo il codice necessario a capire l'issue. Non modificare nulla in questa fase.
-3. **Piano**: copia `.claude/task/PLAN.template.md` in `.claude/task/PLAN.md` e compilalo.
+3. **Piano**: copia `.claude/task/PLAN.template.md` in `.vibeissue/PLAN.md` e compilalo.
    - `## File`: SOLO i file che toccherai.
    - Se l'issue è ambigua, scrivi le domande in `## Note`, commentale sull'issue (`vibeissue comment $ARGUMENTS --body "..."`) e **fermati**.
    - Se servono più di ~10 file, proponi di dividere l'issue e fermati.
@@ -23,4 +23,4 @@ Lavora sull'issue GitHub #$ARGUMENTS seguendo **esattamente** questi passi. Non 
     - altrimenti `gh pr create --fill --body "Closes #$ARGUMENTS"`;
     - altrimenti dai all'utente il link `https://github.com/<owner>/<repo>/compare/issue-$ARGUMENTS`.
 11. **Commenta l'issue** con un riepilogo di 3 righe: cosa è cambiato, come è stato verificato, link alla PR.
-12. Elimina `.claude/task/PLAN.md` solo dopo che la PR è aperta.
+12. Elimina `.vibeissue/PLAN.md` solo dopo che la PR è aperta.

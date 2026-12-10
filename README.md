@@ -127,7 +127,7 @@ Then in Claude Code:
 
 | Blocked when | |
 |---|---|
-| Editing without `.claude/task/PLAN.md` | plan first |
+| Editing without `.vibeissue/PLAN.md` | plan first |
 | Editing a file not listed in the plan | no scope creep |
 | Stopping with failing tests / unchecked criteria / huge diff | no fake "done" |
 | `push --force`, `reset --hard`, `rm -rf`, editing hooks or `.env` | no destructive moves |

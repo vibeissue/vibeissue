@@ -21,7 +21,7 @@ if match_any(path, conf.get("always_allowed", [])):
 
 text = plan_text()
 if text is None:
-    block("BLOCCATO: nessun piano. Prima di toccare il codice scrivi .claude/task/PLAN.md "
+    block("BLOCCATO: nessun piano. Prima di toccare il codice scrivi .vibeissue/PLAN.md "
           "usando .claude/task/PLAN.template.md (obiettivo, file, criteri di accettazione). "
           "Poi riprova.")
 

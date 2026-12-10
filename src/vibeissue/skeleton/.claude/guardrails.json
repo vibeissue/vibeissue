@@ -5,7 +5,7 @@
   "max_changed_files": 12,
   "max_verify_attempts": 4,
   "always_allowed": [
-    ".claude/task/PLAN.md",
+    ".vibeissue/PLAN.md",
     "LESSONS.md"
   ],
   "ignore_changes": [
